@@ -1,0 +1,113 @@
+# Render Blueprint for FinPilot AI Backend (Free-Tier Docker Web Service)
+# Connects to external Neon PostgreSQL (TLS) and Google Gemini API.
+# Frontend is deployed separately on Vercel with same-origin /api/v1/* proxy.
+
+services:
+  - type: web
+    name: finpilot-ai-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health/ready
+    autoDeployTrigger: commit
+    envVars:
+      - key: APP_NAME
+        value: FinPilot AI
+      - key: APP_VERSION
+        value: 1.0.0
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: API_V1_PREFIX
+        value: /api/v1
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL_REQUIRE
+        value: "true"
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: DB_MAX_OVERFLOW
+        value: "5"
+      - key: DB_POOL_TIMEOUT_SECONDS
+        value: "30"
+      - key: DB_POOL_RECYCLE_SECONDS
+        value: "300"
+      - key: RUN_MIGRATIONS_ON_STARTUP
+        value: "true"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "15"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: REFRESH_COOKIE_NAME
+        value: finpilot_refresh_token
+      - key: REFRESH_COOKIE_SECURE
+        value: "true"
+      - key: REFRESH_COOKIE_SAMESITE
+        value: lax
+      - key: REFRESH_COOKIE_PATH
+        value: /api/v1/auth
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: MAX_REQUEST_BODY_BYTES
+        value: "1048576"
+      - key: AUTH_RATE_LIMIT_ENABLED
+        value: "true"
+      - key: AUTH_RATE_LIMIT_MAX_ATTEMPTS
+        value: "10"
+      - key: AUTH_RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+      - key: COPILOT_RATE_LIMIT_ENABLED
+        value: "true"
+      - key: COPILOT_RATE_LIMIT_MAX_REQUESTS
+        value: "15"
+      - key: COPILOT_RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+      - key: COPILOT_MAX_HISTORY_MESSAGES
+        value: "12"
+      - key: AGENT_RATE_LIMIT_ENABLED
+        value: "true"
+      - key: AGENT_RATE_LIMIT_MAX_REQUESTS
+        value: "12"
+      - key: AGENT_RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+      - key: AGENT_MAX_REVISIONS
+        value: "3"
+      - key: AGENT_GRAPH_RECURSION_LIMIT
+        value: "25"
+      - key: ML_ENABLED
+        value: "true"
+      - key: ML_MIN_TRAINING_TRANSACTIONS
+        value: "50"
+      - key: ML_MIN_FORECAST_HISTORY_MONTHS
+        value: "6"
+      - key: ML_ANOMALY_CONTAMINATION
+        value: "0.05"
+      - key: ML_RETRAIN_INTERVAL_HOURS
+        value: "24"
+      - key: ML_FORECAST_MONTHS
+        value: "3"
+      - key: ML_ARTIFACT_DIR
+        value: /tmp/finpilot_ml_cache
+      - key: ML_MEMORY_CACHE_MAX_USERS
+        value: "16"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_TIMEOUT_SECONDS
+        value: "30"
+      - key: GEMINI_MAX_RETRIES
+        value: "2"
+      - key: GEMINI_MAX_OUTPUT_TOKENS
+        value: "4096"
+      - key: CORS_ORIGINS
+        sync: false
