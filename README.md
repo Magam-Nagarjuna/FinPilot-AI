@@ -520,10 +520,5 @@ Measured in Phase 11 against local PostgreSQL + Uvicorn (`dist/` measured on pro
 - **UI Theme**: The frontend currently renders a unified light theme (`#f8fafc`); a dark/light theme switcher is not implemented.
 - **Deployment Scope**: Containerized verification ran locally on Docker Desktop (`http://localhost:8090`); public cloud provisioning and DNS/TLS deployment have not been performed.
 
----
 
-## Original Repository Attribution and Permissions
 
-- **Original Prototype**: [https://github.com/renviiisjay/actionmate-ai](https://github.com/renviiisjay/actionmate-ai)
-- **Original Author**: **Renvi Vemuri**
-- **License & Redistribution Status**: **No open-source `LICENSE` file or explicit redistribution permission was found in the original `actionmate-ai` repository.** Original attribution has been preserved and no synthetic license (MIT, Apache, etc.) has been added. **Public GitHub publication or third-party redistribution is blocked until explicit permission or a license is granted by the original author.**
