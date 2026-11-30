@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="finpilot-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="55%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#finpilot-grad)" />
+  <rect x="9" y="9" width="46" height="46" rx="12" fill="#ffffff" />
+  <path
+    d="M35.5 14L20 34.5h11l-2.5 15.5L44 29.5H33L35.5 14z"
+    fill="url(#finpilot-grad)"
+    stroke="#6d28d9"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+</svg>

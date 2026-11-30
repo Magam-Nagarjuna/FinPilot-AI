@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --fp-bg: #F8FAFC;
+    --fp-card: #FFFFFF;
+    --fp-elevated: #F1F5F9;
+    --fp-border: #E2E8F0;
+    --fp-text: #0F172A;
+    --fp-text-muted: #64748B;
+    --fp-selected: #F3E8FF;
+    --fp-accent: #9333EA;
+    --fp-accent-hover: #7E22CE;
+    --fp-success: #059669;
+    --fp-warning: #D97706;
+    --fp-error: #DC2626;
+    --fp-scroll-track: #F1F5F9;
+    --fp-scroll-thumb: #CBD5E1;
+    --fp-scroll-thumb-hover: #94A3B8;
+  }
+
+  :root.dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --fp-bg: #0F172A;
+    --fp-card: #1E293B;
+    --fp-elevated: #334155;
+    --fp-border: #334155;
+    --fp-text: #F8FAFC;
+    --fp-text-muted: #94A3B8;
+    --fp-selected: rgba(168, 85, 247, 0.16);
+    --fp-accent: #A855F7;
+    --fp-accent-hover: #9333EA;
+    --fp-success: #10B981;
+    --fp-warning: #F59E0B;
+    --fp-error: #EF4444;
+    --fp-scroll-track: #0F172A;
+    --fp-scroll-thumb: #334155;
+    --fp-scroll-thumb-hover: #475569;
+  }
+
+  body {
+    background-color: var(--fp-bg);
+    color: var(--fp-text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--fp-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom scrollbar for clean Light & Dark fintech look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fp-scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--fp-scroll-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fp-scroll-thumb-hover);
+}
+
+/* Theme-aware card surfaces */
+.fp-card,
+.glass-panel,
+.glass-card {
+  background: var(--fp-card);
+  border: 1px solid var(--fp-border);
+  color: var(--fp-text);
+}
+
+.glow-purple {
+  box-shadow: 0 4px 20px -2px rgba(147, 51, 234, 0.14);
+}
+
+.glow-cyan {
+  box-shadow: 0 4px 20px -2px rgba(6, 182, 212, 0.12);
+}
