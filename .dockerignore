@@ -1,0 +1,17 @@
+.git
+actionmate-ai
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.coverage
+**/htmlcov
+.env
+.env.*
+!.env.example
+**/.ml_cache
+**/*.sql
+**/*.dump
+**/*.bak
