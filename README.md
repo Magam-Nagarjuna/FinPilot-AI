@@ -2,10 +2,6 @@
 
 An AI-powered personal finance management platform combining full-stack financial management, Gemini-powered financial intelligence, LangGraph agentic workflows, and machine learning-based predictive analytics.
 
-> **Original Attribution Notice**: Reconstructed and substantially extended from the original [ActionMate](https://github.com/renviiisjay/actionmate-ai) prototype by **Renvi Vemuri**. See [Original Repository Attribution and Permissions](#original-repository-attribution-and-permissions) before redistributing.
-
----
-
 ## Table of Contents
 
 - [Project Overview](#project-overview)
