@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://finpilot-ai-backend.onrender.com/api/v1/:path*"
+      "destination": "https://finpilot-ai-backend-dt0e.onrender.com/api/v1/:path*"
     },
     {
       "source": "/((?!api/).*)",
